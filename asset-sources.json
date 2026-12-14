@@ -1,0 +1,29 @@
+{
+  "generation": {
+    "mode": "built-in image_gen",
+    "prompts": [
+      {
+        "file": "dist/assets/environments/classroom.png",
+        "prompt": "Create a photorealistic environmental photograph for a first-person educational AR website background. Wide landscape 3:2 composition. Eye-level view from a student's seat in a real modern secondary school science classroom, natural morning window light from the left, realistic wood grain and slightly worn classroom furniture. A desk across the bottom foreground with an open lined notebook, pencil, closed textbook, clear glass of water and small potted green plant near right edge. Middle distance: several realistic desks and empty chairs. Back wall: broad clean whiteboard with subtle erased marker traces, EMPTY board surface so readable lesson content will be added later in HTML; leave the central upper board area uncluttered. A woman teacher, adult around 40, wearing a blue shirt, stands casually at the far LEFT side of the board, one hand holding a dry erase marker, small within the overall scene, no exaggerated pose. Shelves with real books, classroom supplies, cork bulletin board with non-legible pinned sheets on far right. School building and green trees glimpsed through windows. Authentic ordinary classroom, not a futuristic laboratory, not a 3D rendering, not illustration, no holograms, no UI, no glasses frame overlay. Clear photographic perspective, believable scale, gentle natural colors, detailed textures, restrained contrast and sharp environmental detail, no huge foreground person. No logos or watermarks. Main board wall mostly facing camera for perspective-aligned overlays."
+      },
+      {
+        "file": "dist/assets/environments/everyday.png",
+        "prompt": "Create a photorealistic environmental photograph for an educational AR website background, wide landscape 3:2 composition. First-person standing visitor's eye view on a pleasant ordinary city sidewalk outside a small neighborhood science museum and museum cafe in daytime. Authentic brick facade, dark metal framed glass entrance doors center-left reflecting real street trees, a planted tree and bicycle rack on the left sidewalk, small cafe table in the bottom foreground with a takeaway cup, paper shopping receipt, reusable water bottle, and a small green plant. At right midground on the brick wall a substantial real glass-covered announcement case and framed exhibition poster area, its surfaces EMPTY/blank ivory to receive readable HTML poster content later. Modest museum doorway signage with ONLY the clearly spelled text 'SCIENCE MUSEUM'. No other legible text, prices, logos or watermarks. One or two distant casually dressed adult pedestrians off to the far edges, natural candid scale. Nothing futuristic: ordinary everyday place, sun and soft shadows, tactile brick and glass, mild wear, honest architectural photography, high detail and believable perspective. Keep center-right wall and lower-center space open enough to place readable digital learning overlays later. Not a 3D render, not a cartoon, no AR HUD, no glasses frame overlay."
+      }
+    ]
+  },
+  "portraits": [
+    {
+      "file": "dist/assets/environments/ada-lovelace.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ada_Lovelace_Chalon_portrait.jpg",
+      "credit": "Alfred Edward Chalon / Wikimedia Commons",
+      "license": "Public domain"
+    },
+    {
+      "file": "dist/assets/environments/katherine-johnson.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Katherine_Johnson_at_NASA,_in_1966.jpg",
+      "credit": "NASA; restored by Adam Cuerden",
+      "license": "Public domain; restoration freely reusable"
+    }
+  ]
+}

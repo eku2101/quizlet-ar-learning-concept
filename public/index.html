@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4255ff">
+  <meta name="description" content="A student redesign concept for Quizlet. Try AI Study Buddy's progress, guided practice, collaboration and teacher demos, then explore optional AR glasses.">
+  <title>Quizlet Reimagined — Study Buddy & AR Glasses</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="quizlet.css">
+  <link rel="stylesheet" href="environments.css">
+  <link rel="stylesheet" href="cafe-experience.css">
+  <link rel="stylesheet" href="study-buddy.css">
+  <link rel="stylesheet" href="mentor-chat.css">
+  <script type="importmap">{"imports":{"three":"./assets/three.module.js"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="#overview" class="wordmark" aria-label="Quizlet concept home">Quizlet<span class="brand-caption">STUDENT CONCEPT</span></a>
+    <nav class="quizlet-nav" aria-label="Main navigation"><a href="#overview" data-page-link="overview">Overview</a><a href="#study-buddy" data-page-link="study-buddy">AI Study Buddy</a><a href="#talk" data-page-link="talk">Talk to Buddy</a><a href="#glasses" data-page-link="glasses">AR Glasses</a></nav>
+    <div class="header-right"><button class="quiet-button" id="accessibility-button">Accessibility</button><button class="primary-button" data-present>Present project</button></div>
+  </header>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <section id="presentation-controls" class="presentation-controls" aria-label="Presentation controls" hidden></section>
+  <main>
+    <div id="main-content" tabindex="-1"></div>
+    <section id="overview-page" class="project-page" aria-label="Project overview"></section>
+    <section id="study-buddy-page" class="project-page" aria-label="AI Study Buddy demo" hidden></section>
+    <section id="talk-page" class="project-page" aria-label="Talk to Study Buddy" hidden></section>
+    <section id="glasses-page" class="project-page" aria-label="AR Glasses demo" hidden>
+    <div class="ar-section-heading"><a href="#study-buddy">Explore the Study Buddy workspace</a><span>OPTIONAL AR EXTENSION</span></div>
+    <section class="intro">
+      <div><div class="eyebrow">QUIZLET AR GLASSES <span class="concept-pill">STUDENT REDESIGN CONCEPT</span></div><h1>Your world.<br><span>A new way to learn.</span></h1><p class="hero-subtitle">The study tools you imagine, in the glasses you already love.</p></div>
+      <div class="intro-right"><p>From the classroom to everyday life.<br>Learning support, on your terms.</p><button id="tour-start" class="primary-button">Tour the glasses</button></div>
+    </section>
+    <div class="ar-tools"><button id="tools-menu-button" class="secondary-button" aria-expanded="false" aria-controls="tools-menu">Choose a lens experience</button><div class="header-search"><span aria-hidden="true">⌕</span><input id="experience-search" type="search" aria-label="Search AR experiences" placeholder="Search AR experiences"><div id="search-results" class="search-results" hidden></div></div><button id="teacher-button" class="quiet-button">Classroom guide</button><div id="tools-menu" class="tools-menu" hidden><button data-feature="cafe">Café English, connected</button><button data-feature="study">Study Buddy in the lenses</button><button data-feature="math">Math practice</button><button data-feature="objects">Interactive models</button><button data-feature="poster">Poster explorer</button><button data-feature="translate">Language lens</button></div></div>
+    <section class="connection-bar" id="connection-panel" aria-label="Bluetooth and AI controls">
+      <div class="connection-intro"><span class="bluetooth-symbol" aria-hidden="true">ᛒ</span><div><strong>Your glasses. Your choice.</strong><span>Bluetooth connection demo</span></div></div>
+      <div class="connection-state"><span id="connection-status">Glasses not connected</span><button id="connect-button" class="secondary-button">Pair demo glasses</button></div>
+      <div class="buddy-control"><div><strong>AI Study Buddy</strong><span id="buddy-status">Off · you decide when to ask</span></div><button id="buddy-toggle" class="switch" role="switch" aria-checked="false" aria-label="AI Study Buddy" aria-describedby="buddy-status"><span></span></button></div>
+    </section>
+    <section class="studio" id="studio" aria-label="Interactive glasses demo">
+      <div class="studio-toolbar">
+        <div class="view-tabs" role="tablist" aria-label="Experience view">
+          <button class="view-tab active" data-mode="product" role="tab" aria-selected="true" id="tab-product">360° view</button>
+          <button class="view-tab" data-mode="experience" role="tab" aria-selected="false" id="tab-experience">Through the lenses</button>
+          <button class="view-tab" data-mode="tryon" role="tab" aria-selected="false" id="tab-tryon">Virtual try-on</button>
+        </div>
+        <button class="icon-button" id="fullscreen-button" aria-label="Expand demo" title="Expand demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
+      </div>
+      <div class="environment-bar"><span>Where are you learning?</span><div role="group" aria-label="Learning environment"><button data-environment="classroom" class="active" aria-pressed="true">In the classroom</button><button data-environment="everyday" aria-pressed="false">Everyday life · Café English</button></div><span id="environment-summary">Follow a lesson. Explore an idea.</span></div>
+      <div class="studio-body">
+        <div class="viewport" id="viewport">
+          <div id="real-world" aria-label="Learning environment"><div class="scene-plane"><img id="environment-photo" src="assets/environments/classroom.png" alt="Photorealistic classroom concept with a teacher, whiteboard, desks, notebook and plant"><div id="source-document"></div></div></div>
+          <div id="scene" aria-label="3D glasses model. Drag to rotate; use view buttons for keyboard control." role="img"></div>
+          <div class="scene-meta"><span id="scene-label">QUIZLET / EVERYDAY FRAME</span><span class="small-tag" id="scene-status">360° EXPLORER</span></div>
+          <div id="product-overlay">
+            <div class="product-word">A new way<br>to see.</div>
+            <button class="hotspot hotspot-lens" data-detail="lens"><span class="hotspot-dot">+</span><span>Clear, everyday lenses</span></button>
+            <button class="hotspot hotspot-camera" data-detail="camera"><span class="hotspot-dot">+</span><span>A discreet perspective</span></button>
+            <div class="product-caption"><span class="drag-icon">↔</span> Drag to explore every angle <span class="desktop-tip">· Scroll to zoom</span></div>
+            <div class="model-controls"><button id="auto-rotate" class="control active" aria-pressed="true">Pause rotation</button><div class="divider"></div><button class="control" data-angle="front">Front</button><button class="control" data-angle="side">Side</button><button class="control" data-angle="back">Back</button><button id="reset-model" class="icon-button small" aria-label="Reset model view">↺</button></div>
+          </div>
+          <div id="experience-overlay" hidden>
+            <div class="lens-edge lens-left"></div><div class="lens-edge lens-right"></div><div class="lens-bridge"></div>
+            <div class="hud-top"><span class="hud-brand"><span class="live-dot"></span>Quizlet <span>/ learning mode</span></span><span class="hud-time">9:41 <span aria-hidden="true">▰</span></span></div>
+            <div class="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div id="world-content"></div>
+            <div class="hud-card" id="hud-card" aria-live="polite"></div>
+            <div class="world-caption" id="world-caption">SIMULATED VIEW · SELECT AN EXPERIENCE BELOW</div>
+          </div>
+          <div id="tryon-overlay" hidden>
+            <div class="tryon-backdrop"><div class="portrait" id="sample-face"></div><video id="camera-video" playsinline autoplay muted hidden></video><img id="photo-preview" alt="Your selected try-on photo" hidden></div>
+            <div id="tryon-glasses" aria-label="Drag glasses to adjust fit" role="img"><svg viewBox="0 0 620 220"><defs><linearGradient id="lens" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d6f6fc" stop-opacity=".2"/><stop offset=".6" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#68dbed" stop-opacity=".18"/></linearGradient></defs><path class="tryon-frame" fill-rule="evenodd" d="M12 30Q128-4 271 30L288 57Q310 47 332 57L349 30Q492-4 608 30L602 66 585 73 564 167Q557 204 510 208L395 204Q354 202 343 166L325 94Q310 82 295 94L277 166Q266 202 225 204L110 208Q63 204 56 167L35 73 18 66ZM62 56 78 158Q83 181 112 184L224 181Q250 178 255 157L274 70Q177 36 62 56ZM346 70 365 157Q370 178 396 181L508 184Q537 181 542 158L558 56Q443 36 346 70Z"/><path fill="url(#lens)" d="m62 56 16 102q5 23 34 26l112-3q26-3 31-24l19-87Q177 36 62 56m284 14 19 87q5 21 31 24l112 3q29-3 34-26l16-102Q443 36 346 70"/><rect fill="#d5dada" x="24" y="42" width="19" height="5" rx="2"/><rect fill="#d5dada" x="577" y="42" width="19" height="5" rx="2"/><circle cx="590" cy="56" r="4" fill="#39718b"/></svg></div>
+            <div id="tracked-frames" hidden aria-label="Live 3D glasses following your head"></div>
+            <div class="tryon-hint" id="tryon-hint">Sample portrait · start the camera for a live mirror</div>
+          </div>
+          <div class="loading" id="loading"><span class="loader-ring"></span>Preparing your perspective…</div>
+        </div>
+        <aside class="inspector" id="inspector" aria-label="Demo controls"></aside>
+      </div>
+      <div class="experience-bar"><div class="experience-bar-label">EXPLORE<br><strong>your possibilities</strong></div><div class="experience-options" id="experience-options">
+        <button class="experience-choice" data-feature="cafe"><span class="feature-icon">Aa</span><span>Café English<small>Prepare. Explore. Converse.</small></span></button>
+        <button class="experience-choice" data-feature="study"><span class="feature-icon">✦</span><span>AI Study Buddy<small>A little guidance</small></span></button>
+        <button class="experience-choice" data-feature="math"><span class="feature-icon math-icon">ƒ</span><span>Math, made clear<small>One step at a time</small></span></button>
+        <button class="experience-choice" data-feature="objects"><span class="feature-icon">◇</span><span>Bring it to life<small>Ideas in your world</small></span></button>
+        <button class="experience-choice" data-feature="poster"><span class="feature-icon">▧</span><span>Discover the story<small>Context at a glance</small></span></button>
+        <button class="experience-choice" data-feature="translate"><span class="feature-icon translate-icon">文</span><span>Understand more<small>Across languages</small></span></button>
+      </div></div>
+    </section>
+    <section class="below-studio"><p><span class="outline-star">✧</span> Keep your world in view. Choose when to get help.</p><span>Student concept · Not an official Quizlet product</span></section>
+    <section class="learning-life" aria-label="Learning in class and beyond"><article><div class="eyebrow">IN THE CLASSROOM</div><h2>Stay with the lesson.<br>Learn at your pace.</h2><p>Keep Study Buddy off while your teacher explains. When you are ready, ask for one hint, explore a science model, or revisit a concept with a classmate.</p><button class="secondary-button" data-context-demo="classroom">Explore a classroom lesson</button></article><article><div class="eyebrow">OUT IN THE WORLD</div><h2>Café English,<br>connected.</h2><p>One Quizlet study set. From preparation to real conversation: practice a request with AI and peers, explore menu words through the lenses, speak with the barista, then review together.</p><button class="secondary-button" data-context-demo="everyday">Try the Café English scenario</button></article></section>
+    <section class="accessibility-summary"><div><h2>Learning that fits you.</h2><p>Larger text, stronger contrast, reduced animation, and written explanations alongside optional audio. You choose how much appears in your view.</p></div><button class="primary-button" id="accessibility-open">Personalize accessibility</button></section>
+    </section>
+    <footer class="project-footer"><span><strong>Quizlet reimagined</strong> · Class project, not an official Quizlet product</span><div><button id="about-button">About the demo</button><a href="#overview">Back to overview</a></div></footer>
+  </main>
+  <div class="tour-bar" id="tour-bar" hidden><div><small id="tour-step">GUIDED TOUR</small><strong id="tour-title"></strong></div><div class="tour-actions"><button id="tour-back" class="quiet-button">Back</button><button id="tour-next" class="primary-button">Next</button><button id="tour-exit" class="icon-button" aria-label="End guided tour">×</button></div></div>
+  <dialog id="info-dialog"><button class="dialog-close icon-button" id="dialog-close" aria-label="Close dialog">×</button><div id="dialog-content"></div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script type="module" src="app.js"></script>
+  <script type="module" src="study-buddy.js"></script>
+  <script type="module" src="mentor-chat.js"></script>
+</body>
+</html>

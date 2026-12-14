@@ -1,0 +1,13 @@
+qa/
+*.tar.gz
+*.zip
+node_modules/
+
+.sites-runtime/
+.wrangler/
+.vinext/
+.next/
+.env*
+.dev.vars*
+dist/
+*.tsbuildinfo
